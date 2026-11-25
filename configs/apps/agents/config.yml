@@ -51,6 +51,10 @@ symlinks:
     dest:
       - $HOME/.agents/skills/rewrite-pr-history
       - $HOME/.claude/skills/rewrite-pr-history
+  - src: Skills/taildrop-me
+    dest:
+      - $HOME/.agents/skills/taildrop-me
+      - $HOME/.claude/skills/taildrop-me
   - src: bin/agent-issue-hook
     dest: $HOME/bin/agent-issue-hook
   - src: bin/ccusage-window
