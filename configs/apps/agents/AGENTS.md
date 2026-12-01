@@ -16,9 +16,11 @@
 * Don't name types with 'Helper' or 'Util' suffixes. They're vague and don't convey what the type actually does. A specific name (e.g., `OrchestrationPersistenceCoordinator` instead of `TranslationCoreDataHelper`) communicates responsibility better.
 * Default to always animating changes to make transitions look nice.
 
-## Testing
+## iOS simulator testing
 
-* The `axe` CLI tool is available for driving the iOS simulator. Run `axe --help` to see options.
+* Use Simlock for simulator tests, app launches, screenshots, and UI automation. Run `simlock lease --platform ios --mode slim --detach --ttl 1h`. Add `--class tablet` for iPad or `--device <model>` for a specific model. Let Simlock handle simulator creation, boot, and cleanup.
+* Take the UDID from the grant's `device.address` and export it as `SIMULATOR_UDID` for project commands. Target that exact UDID with Xcode and `axe`. For `xcodebuild` tests, pass `-destination "platform=iOS Simulator,id=$SIMULATOR_UDID"` and `-parallel-testing-enabled NO` to avoid worker clones.
+* Release `lease.id` with `simlock release <lease-id>` when finished, including after a failed test. Renew a detached lease with `simlock lease renew <lease-id>` before it expires if work is still running. If the lease fails or `device.mode` is `full`, release any grant, report the blocker, and skip simulator work.
 
 ## Terminal Output Styleguide
 
