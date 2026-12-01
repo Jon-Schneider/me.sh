@@ -3,6 +3,7 @@
     "ios": { "deviceSet": "default" }
   },
   "ios": { "defaultMode": "slim" },
+  "warmPool": { "enabled": false },
   "capacity": {
     "strategy": "fixed",
     "config": { "maxRunning": 6 }
