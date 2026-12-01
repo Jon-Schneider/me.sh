@@ -1,0 +1,3 @@
+copies:
+  - src: config.json
+    dest: $HOME/.simlock/config.json

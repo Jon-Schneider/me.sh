@@ -1,0 +1,10 @@
+{
+  "drivers": {
+    "ios": { "deviceSet": "default" }
+  },
+  "ios": { "defaultMode": "slim" },
+  "capacity": {
+    "strategy": "fixed",
+    "config": { "maxRunning": 6 }
+  }
+}
